@@ -6,9 +6,13 @@
     <title>Germán Courvoisier - Full Stack Web Developer</title>
     <meta
       name="description"
+      data-i18n="description" data-i18n-attr="content"
       content="Portfolio de Germán Courvoisier, desarrollador web full stack: aplicaciones web fáciles de usar, proyectos, idiomas y contacto."
     />
     <link rel="canonical" href="https://germancou.vercel.app/" />
+    <link rel="alternate" hreflang="es" href="https://germancou.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://germancou.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://germancou.vercel.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://germancou.vercel.app/" />
@@ -22,16 +26,18 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Germán Courvoisier, Full Stack Web Developer, sobre una hoja rayada" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans&display=swap"
     />
-    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <script src="/index.js" defer></script>
 
     <script type="application/ld+json">
       {
@@ -49,22 +55,28 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
     <div class="sheet">
       <header>
-        <p class="hello">Hola, soy</p>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n="language" data-i18n-attr="aria-label">
+          <button type="button" data-lang="es" lang="es" aria-label="ES, español" aria-pressed="true">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+        </div>
+        <p class="hello" data-i18n="hello">Hola, soy</p>
         <h1>Germán Courvoisier</h1>
         <p class="role"><span class="mark pink">Full Stack Web Developer</span></p>
-        <p class="intro">
+        <p class="intro" data-i18n="intro">
           Desarrollo aplicaciones web fáciles de usar que resuelven problemas
           del día a día. Creo que la comunicación y la proactividad son la clave
           para llegar a mejores productos.
         </p>
         <p class="links">
-          <a class="orange" href="#contacto">Contactame →</a>
+          <a class="orange" href="#contacto" data-i18n="contactMe">Contactame →</a>
           <a
             class="pink"
+            data-i18n="resume"
             href="https://drive.google.com/file/d/13B8MnxfkNQUdHc9CLNTW7YJ_EKPLB6fq/view"
             >Descargar CV</a
           >
@@ -73,14 +85,15 @@
 
       <main id="contenido" tabindex="-1">
         <section aria-labelledby="proyectos">
-          <h2 id="proyectos"><span class="mark yellow">Proyectos</span></h2>
+          <h2 id="proyectos"><span class="mark yellow" data-i18n="projects">Proyectos</span></h2>
 
           <div class="projects">
             <article>
               <picture>
-                <source srcset="assets/projects/sisapp-store.webp" type="image/webp" />
+                <source srcset="/assets/projects/sisapp-store.webp" type="image/webp" />
                 <img
-                  src="assets/projects/sisapp-store.jpg"
+                  src="/assets/projects/sisapp-store.jpg"
+                  data-i18n="sisappAlt" data-i18n-attr="alt"
                   alt="Inicio de SISAPP Store: grilla de productos con foto, nombre y precio"
                   width="800"
                   height="500"
@@ -91,12 +104,12 @@
                   <a href="https://sisapp-store.vercel.app/">SISAPP Store</a>
                   <span class="year">· 2025</span>
                 </h3>
-                <p>
+                <p data-i18n="sisapp">
                   Tienda online donde buscás productos, los sumás al carrito,
                   ajustás cantidades y finalizás la compra. Pensada mobile
                   first y totalmente responsive.
                 </p>
-                <ul class="tags" aria-label="Tecnologías">
+                <ul class="tags" aria-label="Tecnologías" data-i18n="technologies" data-i18n-attr="aria-label">
                   <li>React</li>
                   <li>TypeScript</li>
                   <li>Vite</li>
@@ -106,13 +119,13 @@
                   <a
                     class="blue"
                     href="https://github.com/German1138/sisapp-frontend-challenge"
-                    aria-label="GitHub de SISAPP Store"
+                    aria-label="GitHub: SISAPP Store"
                     >GitHub</a
                   >
                   <a
                     class="blue"
                     href="https://sisapp-store.vercel.app/"
-                    aria-label="Demo de SISAPP Store"
+                    aria-label="Demo: SISAPP Store"
                     >Demo</a
                   >
                 </p>
@@ -121,9 +134,10 @@
 
             <article>
               <picture>
-                <source srcset="assets/projects/gaming-haven-z.webp" type="image/webp" />
+                <source srcset="/assets/projects/gaming-haven-z.webp" type="image/webp" />
                 <img
-                  src="assets/projects/gaming-haven-z.jpg"
+                  src="/assets/projects/gaming-haven-z.jpg"
+                  data-i18n="gamingAlt" data-i18n-attr="alt"
                   alt="Gaming Haven Z en tres celulares: búsqueda, colección de juegos guardados y detalle de un juego"
                   width="800"
                   height="500"
@@ -135,12 +149,12 @@
                   <a href="https://gaming-haven-z-gman.vercel.app/">Gaming Haven Z</a>
                   <span class="year">· 2025</span>
                 </h3>
-                <p>
+                <p data-i18n="gaming">
                   Buscá cualquier videojuego con la API de IGDB y armá tu
                   colección personal, guardada en tu dispositivo sin necesidad de
                   crear una cuenta.
                 </p>
-                <ul class="tags" aria-label="Tecnologías">
+                <ul class="tags" aria-label="Tecnologías" data-i18n="technologies" data-i18n-attr="aria-label">
                   <li>Next.js</li>
                   <li>TypeScript</li>
                   <li>Material UI</li>
@@ -150,13 +164,13 @@
                   <a
                     class="blue"
                     href="https://github.com/German1138/aerolab-frontend-challenge"
-                    aria-label="GitHub de Gaming Haven Z"
+                    aria-label="GitHub: Gaming Haven Z"
                     >GitHub</a
                   >
                   <a
                     class="blue"
                     href="https://gaming-haven-z-gman.vercel.app/"
-                    aria-label="Demo de Gaming Haven Z"
+                    aria-label="Demo: Gaming Haven Z"
                     >Demo</a
                   >
                 </p>
@@ -169,12 +183,12 @@
                   <a href="https://github.com/santtiagomc/Proyecto-Final">Books Nooks</a>
                   <span class="year">· 2022</span>
                 </h3>
-                <p>
+                <p data-i18n="books">
                   E-commerce de libros desarrollado en equipo: catálogo con
                   filtros y reseñas, carrito, pagos con Stripe, login con Google y
                   panel de administración con estadísticas de stock.
                 </p>
-                <ul class="tags" aria-label="Tecnologías">
+                <ul class="tags" aria-label="Tecnologías" data-i18n="technologies" data-i18n-attr="aria-label">
                   <li>React</li>
                   <li>Redux</li>
                   <li>Node.js</li>
@@ -185,7 +199,7 @@
                   <a
                     class="blue"
                     href="https://github.com/santtiagomc/Proyecto-Final"
-                    aria-label="GitHub de Books Nooks"
+                    aria-label="GitHub: Books Nooks"
                     >GitHub</a
                   >
                 </p>
@@ -198,12 +212,12 @@
                   <a href="https://github.com/German1138/PI-Countries-soyHenry">What a Travel</a>
                   <span class="year">· 2022</span>
                 </h3>
-                <p>
+                <p data-i18n="travel">
                   Explorá todos los países del mundo, creá actividades turísticas
                   para varios a la vez y combiná filtros y ordenamientos para
                   encontrar lo que buscás.
                 </p>
-                <ul class="tags" aria-label="Tecnologías">
+                <ul class="tags" aria-label="Tecnologías" data-i18n="technologies" data-i18n-attr="aria-label">
                   <li>React</li>
                   <li>Redux</li>
                   <li>Node.js</li>
@@ -213,7 +227,7 @@
                   <a
                     class="blue"
                     href="https://github.com/German1138/PI-Countries-soyHenry"
-                    aria-label="GitHub de What a Travel"
+                    aria-label="GitHub: What a Travel"
                     >GitHub</a
                   >
                 </p>
@@ -223,21 +237,26 @@
         </section>
 
         <section aria-labelledby="idiomas">
-          <h2 id="idiomas"><span class="mark orange">Idiomas</span></h2>
+          <h2 id="idiomas"><span class="mark orange" data-i18n="languages">Idiomas</span></h2>
           <ul class="languages">
-            <li><span class="language">Español</span> Nativo</li>
             <li>
-              <span class="language">Inglés</span>
+              <span class="language" data-i18n="spanish">Español</span>
+              <span data-i18n="native">Nativo</span>
+            </li>
+            <li>
+              <span class="language" data-i18n="english">Inglés</span>
               <a
                 href="https://cert.efset.org/HLXWqP"
+                data-i18n="englishCertificate" data-i18n-attr="aria-label"
                 aria-label="C2 Proficient (EF SET), certificado de inglés"
                 >C2 Proficient (EF SET)</a
               >
             </li>
             <li>
-              <span class="language">Italiano</span>
+              <span class="language" data-i18n="italian">Italiano</span>
               <a
                 href="https://drive.google.com/file/d/1LqSZOyhd31O7o3w5vqUvT9BuMZqSNFFk/view"
+                data-i18n="italianCertificate" data-i18n-attr="aria-label"
                 aria-label="A2 Key, certificado de italiano"
                 >A2 Key</a
               >
@@ -246,8 +265,8 @@
         </section>
 
         <section aria-labelledby="contacto">
-          <h2 id="contacto"><span class="mark red">Contacto</span></h2>
-          <p>
+          <h2 id="contacto"><span class="mark red" data-i18n="contact">Contacto</span></h2>
+          <p data-i18n="contactIntro">
             ¿Tenés una propuesta o una pregunta? Escribime y te respondo a la
             brevedad.
           </p>

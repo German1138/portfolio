@@ -184,9 +184,39 @@ h2 {
   gap: calc(var(--line) * 2);
 }
 
+/* Sin captura, el texto ocupa todo el ancho */
 article {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--line);
+  align-items: start;
+}
+
+article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #b9c7d8;
+}
+
+.project {
+  display: grid;
   gap: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 0 8px;
+  border: 1px solid #8a8a8a;
+  border-radius: 3px;
+  background: var(--paper);
+  font-size: 14px;
+  line-height: 22px; /* 24px con el borde: cada fila suma 32px con el gap */
 }
 
 h3 {
@@ -195,6 +225,7 @@ h3 {
 }
 
 .year {
+  line-height: 1; /* evita que estire el renglón del título */
   color: var(--ink-soft);
   font-size: 15px;
   font-weight: 500;

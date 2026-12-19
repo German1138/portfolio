@@ -47,3 +47,35 @@ try {
 } catch {
   // Almacenamiento bloqueado: queda el idioma de la URL
 }
+
+const form = document.querySelector("form");
+let sending = false;
+
+function showStatus(name) {
+  for (const message of form.querySelectorAll("[data-status]")) {
+    message.hidden = message.dataset.status !== name;
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending) return;
+  sending = true;
+  showStatus("sending");
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(form),
+    });
+    const { success } = await response.json();
+    if (!response.ok || !success) throw new Error(response.status);
+    form.reset();
+    showStatus("sent");
+  } catch {
+    // Lo escrito queda en el formulario para reintentar
+    showStatus("failed");
+  } finally {
+    sending = false;
+  }
+});

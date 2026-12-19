@@ -270,6 +270,31 @@
             ¿Tenés una propuesta o una pregunta? Escribime y te respondo a la
             brevedad.
           </p>
+          <form action="https://api.web3forms.com/submit" method="post">
+            <!-- La access key de Web3Forms es pública -->
+            <input type="hidden" name="access_key" value="0d93ff34-a899-4025-976d-568535a6cb1e" />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde el portfolio" />
+            <input type="checkbox" name="botcheck" hidden />
+            <label>
+              <span data-i18n="name">Nombre</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="message">
+              <span data-i18n="message">Mensaje</span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="red" data-i18n="send">Enviar mensaje →</button>
+            <div class="status" role="status">
+              <p data-status="sending" data-i18n="sending" hidden>Enviando…</p>
+              <p data-status="sent" data-i18n="sent" hidden>¡Gracias! Recibí tu mensaje.</p>
+              <p data-status="failed" data-i18n="failed" hidden>No se pudo enviar el mensaje. Probá de nuevo o escribime por email.</p>
+            </div>
+          </form>
+
           <!-- Iconos: Lucide (ISC) -->
           <ul class="links social">
             <li>

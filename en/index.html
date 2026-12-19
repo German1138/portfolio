@@ -269,6 +269,31 @@
             Have a proposal or a question? Send me a message and I will get back
             to you soon.
           </p>
+          <form action="https://api.web3forms.com/submit" method="post">
+            <!-- The Web3Forms access key is public -->
+            <input type="hidden" name="access_key" value="0d93ff34-a899-4025-976d-568535a6cb1e" />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde el portfolio (inglés)" />
+            <input type="checkbox" name="botcheck" hidden />
+            <label>
+              <span data-i18n="name">Name</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="message">
+              <span data-i18n="message">Message</span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="red" data-i18n="send">Send message →</button>
+            <div class="status" role="status">
+              <p data-status="sending" data-i18n="sending" hidden>Sending…</p>
+              <p data-status="sent" data-i18n="sent" hidden>Thank you! I got your message.</p>
+              <p data-status="failed" data-i18n="failed" hidden>Your message could not be sent. Try again or write me an email.</p>
+            </div>
+          </form>
+
           <!-- Icons: Lucide (ISC) -->
           <ul class="links social">
             <li>
